@@ -16,11 +16,11 @@ const Hero = () => {
                         A passionate Full Stack Software Developer 🚀 having an experience of building Web applications with Node.js / React.js / Next.js / Python and some other cool libraries and frameworks.
                     </p>
                     
-                    <div className="social-links hidden">
+                    {/* <div className="social-links hidden">
                         <a href="#" className="social-icon github" title="Github">GitHub</a>
                         <a href="#" className="social-icon linkedin" title="LinkedIn">LinkedIn</a>
                         <a href="#" className="social-icon twitter" title="Twitter">Twitter</a>
-                    </div>
+                    </div> */}
 
                     <div className="hero-btns">
                         <a href="#contact" className="btn btn-primary">Contact Me</a>
