@@ -41,7 +41,7 @@ const Portfolio = () => {
         },
 
         {
-            title: 'Contributor.company',
+            title: 'Contributor Company',
             desc: 'Corporate B2B platform for team collaboration and growth.',
             img: '/assets/contributor.png',
             link: 'https://contributor.company/'
