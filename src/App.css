@@ -293,24 +293,13 @@ a {
 
 .pipeline-platform {
   position: absolute;
-  top: -1rem;
+  top: -0.75rem;
   left: 1.25rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.pipeline-platform span {
-  padding: 0.35rem 0.8rem;
-  border-radius: 999px;
-  background: var(--cobalt);
-  color: #fff;
+  padding: 0 0.6rem;
+  background: var(--mist);
   font-size: 0.85rem;
   font-weight: 600;
-}
-
-.pipeline-platform span + span {
-  background: var(--ink);
+  color: var(--cobalt);
 }
 
 .pipeline-step {
@@ -345,22 +334,13 @@ a {
   color: var(--sun);
 }
 
-.pipeline-step ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
+.pipeline-items {
+  font-size: 0.95rem;
+  color: var(--slate);
 }
 
-.pipeline-step li {
-  padding: 0.25rem 0.65rem;
-  border-radius: 999px;
-  background: var(--mist);
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-.pipeline-step:last-of-type li {
-  background: rgba(243, 245, 250, 0.12);
+.pipeline-step:last-of-type .pipeline-items {
+  color: #c3c6e6;
 }
 
 .pipeline-flow {
@@ -1088,7 +1068,9 @@ a.work-item:hover .work-link {
 
   .pipeline-platform {
     position: static;
-    margin-bottom: 1.25rem;
+    padding: 0;
+    margin-bottom: 1rem;
+    background: none;
   }
 }
 

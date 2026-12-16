@@ -36,16 +36,11 @@ const Hero = () => {
                 </div>
 
                 <figure className="pipeline" aria-label="Example pipeline: customer data from Zendesk, Twilio, Salesforce and Intercom is streamed through Kafka and ETL into PostgreSQL, MongoDB, Elasticsearch and Redis, then used by GPT, Azure AI and analytics.">
-                    <div className="pipeline-platform">
-                        <span>Runs on AWS and Azure</span>
-                        <span>Docker, Kubernetes, NGINX</span>
-                    </div>
+                    <p className="pipeline-platform">Runs on AWS and Azure with Docker, Kubernetes and NGINX</p>
                     {pipeline.map((step, i) => (
                         <div key={step.stage} className="pipeline-step" style={{ animationDelay: `${0.15 + i * 0.15}s` }}>
                             <p className="pipeline-stage">{step.stage}</p>
-                            <ul>
-                                {step.items.map((item) => <li key={item}>{item}</li>)}
-                            </ul>
+                            <p className="pipeline-items">{step.items.join(' / ')}</p>
                             {i < pipeline.length - 1 && (
                                 <div className="pipeline-flow" aria-hidden="true"><span /></div>
                             )}
