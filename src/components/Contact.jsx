@@ -23,7 +23,7 @@ const Contact = () => {
                 <div className="contact-panel">
                     <div className="contact-intro">
                         <h2 className="contact-title">Let's talk</h2>
-                        <p>Hiring for a solutions engineering, technical partnerships or AI product role, or need help with an AI feature or integration? Send me a message.</p>
+                        <p>Hiring a full-stack, data or platform engineer, or need help with an AI feature, data pipeline or infrastructure? Send me a message.</p>
                         <a className="contact-link" href="https://www.linkedin.com/in/rajnighevariya" target="_blank" rel="noopener noreferrer">Connect with me on LinkedIn</a>
                     </div>
                     <form className="contact-form" onSubmit={handleSubmit}>

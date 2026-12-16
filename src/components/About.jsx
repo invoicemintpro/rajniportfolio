@@ -10,8 +10,8 @@ const About = () => {
                 <div>
                     <h2 className="section-title">About me</h2>
                     <div className="about-text">
-                        <p>I'm a software engineer with 6+ years of professional experience building AI-powered, customer-facing products for CRM and communication platforms. Since 2022 I've worked remotely for Voiceplug, a voice-AI company in Palo Alto, connecting its product to Zendesk and Twilio and turning call transcripts into LLM-ready datasets for GPT and Azure AI.</p>
-                        <p>I work closely with product, AI and business stakeholders, translating customer and operational needs into reliable technical solutions. Next, I want to bring that product and integration experience to technical-commercial work: solutions engineering, technical partnerships and AI product adoption.</p>
+                        <p>I'm a full-stack, data and platform engineer with 6+ years of professional experience building AI-powered, customer-facing products for CRM and communication platforms. Since 2022 I've worked remotely for Voiceplug, a voice-AI company in Palo Alto, connecting its product to Zendesk and Twilio and turning call transcripts into LLM-ready datasets for GPT and Azure AI.</p>
+                        <p>I work closely with product, AI and business stakeholders, translating customer and operational needs into reliable technical solutions. I take ownership of the whole system: the app, the APIs, the data pipelines, the databases and the infrastructure they run on.</p>
                     </div>
                 </div>
                 <dl className="stats">

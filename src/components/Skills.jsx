@@ -1,38 +1,53 @@
-import { Sparkles, Workflow, DatabaseZap, Layers } from 'lucide-react';
+import { LayoutDashboard, Sparkles, Workflow, DatabaseZap, Server, Compass } from 'lucide-react';
 
 const services = [
     {
+        icon: LayoutDashboard,
+        title: 'Full-stack product development',
+        desc: 'Production-ready apps built from scratch: architecture, authentication, dashboards, APIs and complex workflows, owned from first commit to launch.',
+        tech: 'Next.js, React, TypeScript, Node.js, REST APIs'
+    },
+    {
         icon: Sparkles,
-        title: 'AI and LLM features',
-        desc: 'LLM integrations with GPT, Claude and Azure AI: conversational AI, sentiment analysis, speech-to-text and predictive analytics.',
-        tech: 'Python, GPT, Anthropic Claude, Azure AI'
+        title: 'AI engineering',
+        desc: 'LLM features and AI-first products: RAG pipelines, embeddings and semantic search, AI agents and multi-step workflows, function calling, structured outputs and streaming responses.',
+        tech: 'OpenAI, Anthropic Claude, Gemini, Azure AI, vector databases'
     },
     {
         icon: Workflow,
-        title: 'CRM and messaging integrations',
-        desc: 'Connecting products to Salesforce, Zendesk, Intercom, Twilio, WhatsApp and Messenger, with reliable data flowing between them.',
-        tech: 'REST APIs, Node.js, Microservices'
+        title: 'Data pipelines and ETL',
+        desc: 'Batch and streaming pipelines that pull data from Zendesk, Twilio, Salesforce and Intercom and turn it into clean, validated, LLM-ready datasets.',
+        tech: 'Python, Node.js, Kafka, SQL, Pandas'
     },
     {
         icon: DatabaseZap,
-        title: 'Data pipelines and analytics',
-        desc: 'ETL pipelines that turn raw customer and sales data into clean, validated, LLM-ready datasets and reports.',
-        tech: 'Python, Kafka, SQL, Pandas'
+        title: 'Databases and backend',
+        desc: 'Schemas, relationships and migrations, authentication, authorization and Row Level Security, plus caching, queues and background jobs.',
+        tech: 'Supabase, PostgreSQL, MongoDB, Elasticsearch, Redis'
     },
     {
-        icon: Layers,
-        title: 'Full stack web and mobile',
-        desc: 'Web apps, APIs and mobile apps, deployed and kept running on the cloud.',
-        tech: 'React, Next.js, Node.js, Rails, React Native, AWS'
+        icon: Server,
+        title: 'Cloud, deployment and DevOps',
+        desc: 'Hosting and production environments, CI/CD pipelines and automated deployments, with monitoring of performance, errors and infrastructure costs.',
+        tech: 'Vercel, AWS (EC2, S3, Lambda, RDS, CloudFront), Docker, Kubernetes'
+    },
+    {
+        icon: Compass,
+        title: 'Architecture and ownership',
+        desc: 'Independent technical decisions, scalable and secure architecture, finding bottlenecks before they reach production, and debugging across the whole stack.',
+        tech: 'System design, microservices, event-driven architecture'
     }
 ];
 
 const skillGroups = [
-    { name: 'CRM and customer platforms', items: ['Salesforce', 'Zendesk', 'Intercom', 'Twilio', 'WhatsApp', 'Facebook Messenger', 'Google APIs'] },
-    { name: 'AI and LLMs', items: ['GPT', 'Anthropic Claude', 'Azure AI', 'Conversational AI', 'Sentiment analysis', 'Speech-to-text', 'Predictive analytics'] },
-    { name: 'Data and analytics', items: ['ETL pipeline design', 'Kafka', 'SQL', 'Pandas', 'NumPy', 'Data modeling', 'Exploratory data analysis'] },
-    { name: 'Engineering', items: ['Python', 'JavaScript', 'TypeScript', 'Ruby', 'Node.js', 'Ruby on Rails', 'REST APIs', 'Microservices', 'System design', 'React.js', 'Next.js', 'React Native'] },
-    { name: 'Databases and cloud', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Elasticsearch', 'Redis', 'AWS', 'Azure', 'Docker', 'Kubernetes', 'NGINX', 'Git'] }
+    { name: 'Full stack', items: ['TypeScript', 'JavaScript', 'Python', 'Ruby', 'Node.js', 'Next.js', 'React.js', 'React Native', 'Ruby on Rails', 'REST APIs', 'Authentication and authorization', 'Dashboards and complex workflows'] },
+    { name: 'AI and LLMs', items: ['OpenAI GPT', 'Anthropic Claude', 'Google Gemini', 'Azure AI', 'RAG pipelines', 'Embeddings', 'Vector databases', 'Semantic search', 'AI agents', 'Multi-step AI workflows', 'Function calling and tool use', 'Structured outputs', 'Streaming responses', 'Prompt engineering', 'Rate limits and cost optimisation', 'Conversational AI', 'Sentiment analysis', 'Speech-to-text', 'Predictive analytics'] },
+    { name: 'Databases and backend', items: ['Supabase', 'PostgreSQL', 'Row Level Security', 'Schemas and migrations', 'MySQL', 'MongoDB', 'Elasticsearch', 'Redis', 'Caching', 'Message queues', 'Background jobs'] },
+    { name: 'Cloud and DevOps', items: ['Vercel', 'AWS EC2', 'AWS S3', 'AWS Lambda', 'AWS RDS', 'AWS CloudFront', 'Azure', 'Docker', 'Kubernetes', 'NGINX', 'Linux', 'CI/CD', 'Git', 'Monitoring and logging', 'Automated testing'] },
+    { name: 'Data engineering', items: ['ETL pipeline design', 'Kafka', 'SQL', 'Pandas', 'NumPy', 'Data modeling', 'Data validation', 'Exploratory data analysis'] },
+    { name: 'Architecture', items: ['System design', 'Microservices', 'Event-driven architecture', 'SaaS products', 'Multi-tenant applications', 'MVP to production', 'Security and performance optimisation'] },
+    { name: 'Integrations', items: ['Salesforce', 'Zendesk', 'Intercom', 'Twilio', 'WhatsApp', 'Facebook Messenger', 'Google APIs'] },
+    { name: 'AI-assisted development', items: ['Claude Code', 'Cursor'] }
 ];
 
 const Skills = () => {
@@ -41,7 +56,7 @@ const Skills = () => {
             <div className="container">
                 <div className="section-head">
                     <h2 className="section-title">What I do</h2>
-                    <p className="section-lede">I build AI-powered, customer-facing products and connect them to the business systems teams already use.</p>
+                    <p className="section-lede">Full-stack product work, backed by the data pipelines and platform that keep it running.</p>
                 </div>
 
                 <div className="services-grid">

@@ -70,7 +70,7 @@ const Portfolio = () => {
         {
             title: 'Live Call Monitoring',
             desc: 'Real-time call analytics for restaurant customer calls: a Node.js microservices pipeline processing live call transcripts, with a React.js dashboard for monitoring and reporting. Python and LLMs structure the conversations for sentiment analysis and speech-to-text.',
-            categories: ['AI / LLM', 'Python'],
+            categories: ['Data engineering', 'Platform', 'AI / LLM', 'Python'],
             tags: ['Node.js', 'React.js', 'Python', 'LLMs', 'AWS', 'NGINX'],
             icon: PhoneCall,
             link: ''
@@ -78,7 +78,7 @@ const Portfolio = () => {
         {
             title: 'Hospital Application',
             desc: 'Healthcare data platform with a microservices backend for structured (PostgreSQL) and unstructured (MongoDB) data, Kafka streaming, Redis caching, and Python/LLM predictive analytics on AWS.',
-            categories: ['Machine learning', 'AI / LLM', 'Data analytics', 'Python'],
+            categories: ['Data engineering', 'Platform', 'Machine learning', 'AI / LLM', 'Data analytics', 'Python'],
             tags: ['Node.js', 'React.js', 'MongoDB', 'PostgreSQL', 'Redis', 'Kafka', 'Python', 'AWS'],
             icon: Hospital,
             link: ''
@@ -86,7 +86,7 @@ const Portfolio = () => {
         {
             title: 'E-commerce Sales Data Pipeline',
             desc: 'End-to-end Python ETL pipeline loading e-commerce order data into PostgreSQL, cleaning missing values, duplicates and inconsistent formats, then analysing sales trends and customer purchasing patterns.',
-            categories: ['Data analytics', 'Python'],
+            categories: ['Data engineering', 'Data analytics', 'Python'],
             tags: ['Python', 'Pandas', 'NumPy', 'SQL', 'PostgreSQL'],
             icon: Database,
             link: ''
@@ -110,7 +110,7 @@ const Portfolio = () => {
         }
     ];
 
-    const filters = ['All', 'AI / LLM', 'Machine learning', 'Data analytics', 'Python'];
+    const filters = ['All', 'Data engineering', 'Platform', 'AI / LLM', 'Machine learning', 'Data analytics', 'Python'];
     const [activeFilter, setActiveFilter] = useState('All');
     const visibleAiProjects = activeFilter === 'All'
         ? aiProjects
@@ -187,7 +187,7 @@ const Portfolio = () => {
                 </p>
 
                 <div className="stack-section">
-                    <h3 className="stack-heading">AI, ML, LLM and data analytics projects</h3>
+                    <h3 className="stack-heading">Data, platform and AI projects</h3>
                     <div className="filters" role="group" aria-label="Filter projects by category">
                         {filters.map((f) => (
                             <button
