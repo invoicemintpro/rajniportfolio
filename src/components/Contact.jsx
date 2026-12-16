@@ -22,8 +22,9 @@ const Contact = () => {
             <div className="container">
                 <div className="contact-panel">
                     <div className="contact-intro">
-                        <h2 className="contact-title">Have a project in mind?</h2>
-                        <p>Tell me what you want to build: a new app, an AI feature, or help with an existing product. I'll get back to you with questions and next steps.</p>
+                        <h2 className="contact-title">Let's talk</h2>
+                        <p>Hiring for a solutions engineering, technical partnerships or AI product role, or need help with an AI feature or integration? Send me a message.</p>
+                        <a className="contact-link" href="https://www.linkedin.com/in/rajnighevariya" target="_blank" rel="noopener noreferrer">Connect with me on LinkedIn</a>
                     </div>
                     <form className="contact-form" onSubmit={handleSubmit}>
                         <label>
@@ -35,7 +36,7 @@ const Contact = () => {
                             <input type="email" name="email" autoComplete="email" required />
                         </label>
                         <label>
-                            <span>About your project</span>
+                            <span>Message</span>
                             <textarea name="message" rows="5" required />
                         </label>
                         <button

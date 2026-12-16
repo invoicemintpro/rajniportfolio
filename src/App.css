@@ -521,11 +521,66 @@ a.work-item:hover .work-link {
   max-width: 48ch;
 }
 
-.stack-columns {
+.stack-section {
+  margin-top: 6rem;
+}
+
+.stack-section .stack-list {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 3rem;
-  margin-top: 6rem;
+  column-gap: 3rem;
+}
+
+.work-note {
+  margin-top: 3.5rem;
+  padding: 1.25rem 1.5rem;
+  max-width: 70ch;
+  border-left: 4px solid var(--sun);
+  background: var(--paper);
+  color: var(--slate);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.filter {
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 0.95rem/1 var(--font-text);
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.filter:hover {
+  border-color: var(--ink);
+}
+
+.filter.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--mist);
+}
+
+.stack-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+}
+
+.stack-categories li {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--sun);
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 
 .stack-heading {
@@ -615,13 +670,61 @@ a.work-item:hover .work-link {
   color: var(--cobalt);
 }
 
-.toolbox {
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.25rem 3rem;
   margin-top: 5rem;
 }
 
-.toolbox-title {
+.skill-group h3 {
   font-size: 1.1rem;
   font-weight: 700;
+}
+
+.timeline-company {
+  margin-top: 0.3rem;
+  font-weight: 600;
+  color: var(--ink) !important;
+}
+
+.timeline-points {
+  margin-top: 0.75rem;
+  max-width: 66ch;
+}
+
+.timeline-points li {
+  position: relative;
+  padding: 0.2rem 0 0.2rem 1.2rem;
+  color: var(--slate);
+}
+
+.timeline-points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.8rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cobalt);
+}
+
+.education {
+  margin-top: 2rem;
+  color: var(--slate);
+}
+
+.education strong {
+  color: var(--ink);
+}
+
+.contact-link {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-weight: 700;
+  color: var(--sun);
+  text-underline-offset: 4px;
 }
 
 .toolbox-list {
@@ -691,7 +794,7 @@ a.work-item:hover .work-link {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   gap: 4rem;
-  align-items: end;
+  align-items: center;
 }
 
 .about-text {
@@ -850,7 +953,7 @@ a.work-item:hover .work-link {
     position: static;
   }
 
-  .stack-columns,
+  .stack-section .stack-list,
   .about-grid,
   .contact-panel {
     grid-template-columns: 1fr;
@@ -881,7 +984,8 @@ a.work-item:hover .work-link {
   }
 
   .work-grid,
-  .services-grid {
+  .services-grid,
+  .skill-groups {
     grid-template-columns: 1fr;
   }
 

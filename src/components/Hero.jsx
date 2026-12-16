@@ -21,14 +21,14 @@ const Hero = () => {
             <div className="container hero-grid">
                 <div className="hero-copy">
                     <h1 className="hero-title">
-                        I build the apps, AI tools and cloud systems your business runs on.
+                        I build AI products and the integrations that connect them to customers.
                     </h1>
                     <p className="hero-lede">
-                        I'm Rajni, a full stack developer working with React, Next.js, Node.js, Python, AWS and GCP.
-                        I take products from the first idea to something your customers use every day.
+                        I'm Rajni Ghevariya, a software engineer with 6+ years of experience. I connect products to
+                        Salesforce, Zendesk, Twilio and Intercom, and turn customer data into LLM-ready datasets for GPT and Azure AI.
                     </p>
                     <div className="hero-actions">
-                        <a href="#contact" className="btn btn-primary">Start a project</a>
+                        <a href="#contact" className="btn btn-primary">Get in touch</a>
                         <a href="#case-studies" className="btn btn-ghost">See my work</a>
                     </div>
                 </div>

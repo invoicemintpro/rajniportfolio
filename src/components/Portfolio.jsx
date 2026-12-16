@@ -1,4 +1,5 @@
-import { Database, Brain, Bot, Code2, Wallet, Hospital, Cloud, CloudCog, Container, GitBranch } from 'lucide-react';
+import { useState } from 'react';
+import { Database, Bot, Code2, Wallet, Hospital, PhoneCall } from 'lucide-react';
 
 const Portfolio = () => {
     const projects = [
@@ -7,12 +8,6 @@ const Portfolio = () => {
             desc: 'Personal finance app to track spending and manage money.',
             icon: Wallet,
             link: 'https://spenmon.com/'
-        },
-        {
-            title: 'Hospital Management System',
-            desc: 'Manages patients, appointments, doctors and billing for a hospital.',
-            icon: Hospital,
-            link: ''
         },
         {
             title: 'Holiday Wholesale App',
@@ -71,77 +66,55 @@ const Portfolio = () => {
         }
     ];
 
-    // TODO: replace descriptions/tags/links with your real project details
     const aiProjects = [
         {
-            title: 'Data Engineering Pipeline',
-            category: 'Data Engineering',
-            desc: 'Scalable ETL pipeline that ingests, cleans and transforms raw data into an analytics-ready warehouse.',
-            tags: ['Python', 'Apache Spark', 'Airflow', 'SQL'],
+            title: 'Live Call Monitoring',
+            desc: 'Real-time call analytics for restaurant customer calls: a Node.js microservices pipeline processing live call transcripts, with a React.js dashboard for monitoring and reporting. Python and LLMs structure the conversations for sentiment analysis and speech-to-text.',
+            categories: ['AI / LLM', 'Python'],
+            tags: ['Node.js', 'React.js', 'Python', 'LLMs', 'AWS', 'NGINX'],
+            icon: PhoneCall,
+            link: ''
+        },
+        {
+            title: 'Hospital Application',
+            desc: 'Healthcare data platform with a microservices backend for structured (PostgreSQL) and unstructured (MongoDB) data, Kafka streaming, Redis caching, and Python/LLM predictive analytics on AWS.',
+            categories: ['Machine learning', 'AI / LLM', 'Data analytics', 'Python'],
+            tags: ['Node.js', 'React.js', 'MongoDB', 'PostgreSQL', 'Redis', 'Kafka', 'Python', 'AWS'],
+            icon: Hospital,
+            link: ''
+        },
+        {
+            title: 'E-commerce Sales Data Pipeline',
+            desc: 'End-to-end Python ETL pipeline loading e-commerce order data into PostgreSQL, cleaning missing values, duplicates and inconsistent formats, then analysing sales trends and customer purchasing patterns.',
+            categories: ['Data analytics', 'Python'],
+            tags: ['Python', 'Pandas', 'NumPy', 'SQL', 'PostgreSQL'],
             icon: Database,
             link: ''
         },
-        {
-            title: 'AI Prediction Model',
-            category: 'AI / Machine Learning',
-            desc: 'Machine learning model trained on real-world data to predict outcomes, with feature engineering and evaluation.',
-            tags: ['Python', 'Scikit-learn', 'Pandas', 'NumPy'],
-            icon: Brain,
-            link: ''
-        },
+        // TODO: add real details for these two projects
         {
             title: 'Chatbot Project',
-            category: 'LLM / Generative AI',
             desc: 'AI chatbot powered by a large language model that answers user questions in natural language.',
-            tags: ['Python', 'LLM', 'LangChain', 'Vector DB'],
+            categories: ['AI / LLM', 'Python'],
+            tags: ['Python', 'LLMs', 'Conversational AI'],
             icon: Bot,
             link: ''
         },
         {
             title: 'Automation Project',
-            category: 'Python Automation',
-            desc: 'Python automation that removes repetitive manual work through scripts, scheduled jobs and API integrations.',
-            tags: ['Python', 'FastAPI', 'BeautifulSoup', 'REST APIs'],
+            desc: 'Automation that removes repetitive manual work through scripts, scheduled jobs and API integrations.',
+            categories: ['Python'],
+            tags: ['Python', 'Node.js', 'REST APIs'],
             icon: Code2,
             link: ''
         }
     ];
 
-    // TODO: replace descriptions/tags/links with your real project details
-    const cloudProjects = [
-        {
-            title: 'AWS Cloud Deployment',
-            category: 'AWS',
-            desc: 'Deployed and scaled a production web application on AWS with load balancing, auto scaling and managed databases.',
-            tags: ['EC2', 'S3', 'RDS', 'Lambda', 'CloudFront'],
-            icon: Cloud,
-            link: ''
-        },
-        {
-            title: 'GCP Data & App Platform',
-            category: 'Google Cloud',
-            desc: 'Built and hosted services on Google Cloud using serverless containers and managed data storage.',
-            tags: ['Cloud Run', 'BigQuery', 'Cloud Storage', 'Pub/Sub'],
-            icon: CloudCog,
-            link: ''
-        },
-        {
-            title: 'CI/CD Pipeline',
-            category: 'DevOps',
-            desc: 'Automated build, test and deployment pipeline so every push ships safely to production.',
-            tags: ['GitHub Actions', 'Jenkins', 'Docker', 'Terraform'],
-            icon: GitBranch,
-            link: ''
-        },
-        {
-            title: 'Containerized Microservices',
-            category: 'DevOps',
-            desc: 'Containerized services orchestrated with Kubernetes, with monitoring and zero-downtime rollouts.',
-            tags: ['Docker', 'Kubernetes', 'Helm', 'Prometheus'],
-            icon: Container,
-            link: ''
-        }
-    ];
+    const filters = ['All', 'AI / LLM', 'Machine learning', 'Data analytics', 'Python'];
+    const [activeFilter, setActiveFilter] = useState('All');
+    const visibleAiProjects = activeFilter === 'All'
+        ? aiProjects
+        : aiProjects.filter((p) => p.categories.includes(activeFilter));
 
     const linkLabel = (url) => {
         if (url.includes('play.google.com')) return 'View on Google Play';
@@ -162,6 +135,9 @@ const Portfolio = () => {
                                     : project.title}
                             </h4>
                             <p>{project.desc}</p>
+                            <ul className="stack-categories">
+                                {project.categories.map((c) => <li key={c}>{c}</li>)}
+                            </ul>
                             <p className="stack-tags">{project.tags.join(', ')}</p>
                         </div>
                     </li>
@@ -205,15 +181,27 @@ const Portfolio = () => {
                     })}
                 </div>
 
-                <div className="stack-columns">
-                    <div>
-                        <h3 className="stack-heading">AI, data and automation</h3>
-                        {renderList(aiProjects)}
+                <p className="work-note">
+                    These are the products I can share publicly. I've also built and deployed many more apps for
+                    clients that are under confidentiality agreements, so they aren't shown here.
+                </p>
+
+                <div className="stack-section">
+                    <h3 className="stack-heading">AI, ML, LLM and data analytics projects</h3>
+                    <div className="filters" role="group" aria-label="Filter projects by category">
+                        {filters.map((f) => (
+                            <button
+                                key={f}
+                                type="button"
+                                className={`filter ${activeFilter === f ? 'is-active' : ''}`}
+                                aria-pressed={activeFilter === f}
+                                onClick={() => setActiveFilter(f)}
+                            >
+                                {f}
+                            </button>
+                        ))}
                     </div>
-                    <div>
-                        <h3 className="stack-heading">Cloud and DevOps</h3>
-                        {renderList(cloudProjects)}
-                    </div>
+                    {renderList(visibleAiProjects)}
                 </div>
             </div>
         </section>

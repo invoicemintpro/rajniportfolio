@@ -1,8 +1,26 @@
+import { PhoneCall } from 'lucide-react';
+
 // Each case study is built from what the live product publicly shows.
 // TODO: add a real `result` for each (e.g. users, orders, time to launch).
 // A case study only shows its result line when `result` is filled in.
 // TODO: confirm each `stack` line matches what you actually used.
 const caseStudies = [
+    {
+        title: 'Live Call Monitoring',
+        summary: 'Real-time call analytics for restaurant customer calls.',
+        icon: PhoneCall,
+        link: '',
+        linkLabel: '',
+        brief: 'Restaurants needed to see what was happening on their customer calls as it happened, and to understand how those conversations went.',
+        built: [
+            'Node.js microservices pipeline that processes call transcripts in real time',
+            'React.js dashboard for monitoring and reporting on customer interactions',
+            'Python and LLM processing that structures conversations for sentiment analysis and speech-to-text',
+            'Deployed on AWS behind NGINX'
+        ],
+        stack: 'Node.js, React.js, Python, LLMs, AWS, NGINX',
+        result: ''
+    },
     {
         title: 'InvoiceMint Pro',
         summary: 'A free online invoice generator for freelancers and small businesses.',
@@ -66,7 +84,11 @@ const CaseStudies = () => {
                         <article key={cs.title} className="case">
                             <div className="browser case-shot">
                                 <div className="browser-bar"><span /><span /><span /></div>
-                                <img src={cs.img} alt={`${cs.title} screenshot`} loading="lazy" />
+                                {cs.img ? (
+                                    <img src={cs.img} alt={`${cs.title} screenshot`} loading="lazy" />
+                                ) : (
+                                    <div className="work-placeholder"><cs.icon size={64} aria-hidden="true" /></div>
+                                )}
                             </div>
 
                             <div className="case-body">

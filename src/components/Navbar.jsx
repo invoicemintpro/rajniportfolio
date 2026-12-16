@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 const navLinks = [
     { name: 'Case studies', id: 'case-studies' },
     { name: 'Work', id: 'work' },
-    { name: 'Services', id: 'services' },
+    { name: 'Skills', id: 'services' },
     { name: 'Experience', id: 'journey' },
     { name: 'About', id: 'about' }
 ];
@@ -42,7 +42,7 @@ const Navbar = () => {
                         </a>
                     ))}
                 </nav>
-                <a href="#contact" className="btn btn-primary btn-small">Hire me</a>
+                <a href="#contact" className="btn btn-primary btn-small">Get in touch</a>
             </div>
         </header>
     );
