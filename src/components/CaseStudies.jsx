@@ -58,7 +58,7 @@ const CaseStudies = () => {
             <div className="container">
                 <div className="section-head">
                     <h2 className="section-title">Case studies</h2>
-                    <p className="section-lede">A closer look at what clients asked for and what I built.</p>
+                    <p className="section-lede">A closer look at products I've built: the problem, what I built and the tech behind it.</p>
                 </div>
 
                 <div className="cases">

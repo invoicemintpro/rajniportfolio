@@ -1,9 +1,11 @@
-// TODO: confirm these numbers are accurate before publishing
+// Years are counted from 2017, the start of the Experience timeline.
+// TODO: confirm "Projects delivered" is accurate before publishing
+const careerStart = 2017;
 const stats = [
-    { number: '7+', label: 'Years experience' },
-    { number: '50+', label: 'Projects completed' },
-    { number: '30+', label: 'Happy clients' },
-    { number: '5', label: 'Industry awards' }
+    { number: `${new Date().getFullYear() - careerStart}+`, label: 'Years building software' },
+    { number: '50+', label: 'Projects delivered' },
+    { number: '11', label: 'Live products featured here' },
+    { number: '2', label: 'Android apps published' }
 ];
 
 const About = () => {

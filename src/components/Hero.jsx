@@ -4,7 +4,7 @@ const shots = [
     { src: '/assets/invoice.webp', alt: 'InvoiceMint Pro invoicing app', rotate: 2, x: '16%', y: '48%' }
 ];
 
-const clients = [
+const products = [
     'Holiday Wholesale',
     'InvoiceMint Pro',
     'Spenmon',
@@ -56,7 +56,7 @@ const Hero = () => {
             <div className="container clients">
                 <p className="clients-label">Products I've built and shipped</p>
                 <ul className="clients-list">
-                    {clients.map((name) => (
+                    {products.map((name) => (
                         <li key={name}>{name}</li>
                     ))}
                 </ul>

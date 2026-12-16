@@ -175,7 +175,7 @@ const Portfolio = () => {
             <div className="container">
                 <div className="section-head">
                     <h2 className="section-title">Selected work</h2>
-                    <p className="section-lede">Live products I've designed, built and launched for clients and for myself.</p>
+                    <p className="section-lede">Live products I've built as a developer, from e-commerce stores and business tools to real-time games.</p>
                 </div>
 
                 <div className="work-grid">
