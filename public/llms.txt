@@ -1,0 +1,32 @@
+# Rajni Ghevariya
+
+> Full-stack, data and platform engineer with 6+ years of professional experience building AI-powered, customer-facing products. Builds apps with Next.js, React, TypeScript and Node.js, data pipelines with Python and Kafka, and platforms on AWS and Azure with Docker and Kubernetes.
+
+- Portfolio: https://rajniportfolio-coral.vercel.app/
+- LinkedIn: https://www.linkedin.com/in/rajnighevariya
+
+## Experience
+
+- Software Engineer, AI Products, Voiceplug, Palo Alto, CA (remote), Sept 2022 – present: integrations connecting a voice-AI product to Zendesk and Twilio; Node.js and Python ETL pipelines; call transcripts turned into LLM-ready datasets for GPT and Azure AI; storage layers on MongoDB and PostgreSQL; Ruby on Rails features.
+- MERN Stack Developer, Xcitech Infotech, Vadodara, India (contract), June 2022 – Aug 2022: integration layers between customer success platforms and messaging channels.
+- Software Engineer, Vasundhara Infotech, Surat, India, May 2021 – June 2022: data-driven web apps with Node.js, React.js and MongoDB; Elasticsearch and Redis for faster search.
+- Junior Web Developer, Dotmagic Infotech, Surat, India, Mar 2020 – Apr 2021.
+- Web Developer Intern, Varniraj Infotech, Surat, India, Nov 2016 – Feb 2020.
+- Education: B.E., Bhagwan Mahavir College of Engineering & Technology, 2016.
+
+## Case studies
+
+- Hospital Management System: microservices healthcare data platform with PostgreSQL and MongoDB, Kafka streaming, Redis caching and Python/LLM predictive analytics on AWS.
+- E-commerce Sales Data Pipeline: Python ETL pipeline into PostgreSQL with data cleaning, sales and customer analysis in Pandas and NumPy, and optimised SQL reporting.
+- Live Call Monitoring: real-time call analytics for restaurants with Node.js microservices, a React.js dashboard, and Python/LLM sentiment analysis and speech-to-text on AWS.
+- InvoiceMint Pro: free online invoice generator for freelancers and small businesses (https://invoicemintpro.com/).
+- Holiday Wholesale: B2B wholesale and dropshipping store on web and Android (https://holidaywholesale.in/).
+
+## Skills
+
+Full stack: TypeScript, JavaScript, Python, Ruby, Node.js, Next.js, React, React Native, Ruby on Rails, REST APIs, authentication and authorization.
+AI and LLMs: OpenAI GPT, Anthropic Claude, Google Gemini, Azure AI, RAG, embeddings, vector databases, AI agents, function calling, structured outputs, streaming.
+Data: ETL pipeline design, Kafka, SQL, Pandas, NumPy, data modeling, data validation.
+Databases: Supabase, PostgreSQL, MySQL, MongoDB, Elasticsearch, Redis.
+Cloud and DevOps: Vercel, AWS (EC2, S3, Lambda, RDS, CloudFront), Azure, Docker, Kubernetes, NGINX, CI/CD, monitoring.
+Integrations: Salesforce, Zendesk, Intercom, Twilio, WhatsApp, Facebook Messenger, Google APIs.
