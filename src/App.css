@@ -524,6 +524,74 @@ a {
   margin-top: 1.25rem;
 }
 
+.case-tested {
+  margin-top: 1rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius-sm);
+  background: var(--mist-deep);
+  font-size: 0.95rem;
+  color: var(--slate);
+}
+
+.walkthrough {
+  grid-column: 1 / -1;
+  margin-top: 1rem;
+  padding-top: 2.5rem;
+  border-top: 2px solid var(--ink);
+}
+
+.walkthrough-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.walkthrough-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem 2rem;
+  margin-top: 1.75rem;
+  counter-reset: step;
+}
+
+.walkthrough-step {
+  counter-increment: step;
+}
+
+.walkthrough-step .browser {
+  box-shadow: 0 14px 30px -22px rgba(21, 23, 61, 0.4);
+}
+
+.walkthrough-step img {
+  width: 100%;
+  aspect-ratio: auto;
+  height: auto;
+}
+
+.walkthrough-step h5 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  font: 700 1.1rem/1.2 var(--font-display);
+}
+
+.walkthrough-step h5::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--sun);
+  font-size: 0.9rem;
+}
+
+.walkthrough-step p {
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+  color: var(--slate);
+}
+
 /* ---------- Work ---------- */
 
 .work-grid {
@@ -1013,6 +1081,10 @@ a.work-item:hover .work-link {
     position: static;
   }
 
+  .walkthrough-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .stack-section .stack-list,
   .about-grid,
   .contact-panel {
@@ -1045,7 +1117,8 @@ a.work-item:hover .work-link {
 
   .work-grid,
   .services-grid,
-  .skill-groups {
+  .skill-groups,
+  .walkthrough-steps {
     grid-template-columns: 1fr;
   }
 

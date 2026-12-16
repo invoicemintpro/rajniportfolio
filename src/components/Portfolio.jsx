@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Database, Bot, Code2, Wallet, Hospital, PhoneCall } from 'lucide-react';
+import { Database, Bot, Code2, Wallet, Hospital, PhoneCall, Siren } from 'lucide-react';
 
 const Portfolio = () => {
     const projects = [
@@ -67,6 +67,14 @@ const Portfolio = () => {
     ];
 
     const aiProjects = [
+        {
+            title: 'OpsResolve AI',
+            desc: 'AI-powered incident investigation, operational intelligence and controlled remediation. Supabase with Row Level Security, RAG over runbooks with pgvector, OpenAI, Claude and Gemini advice that an engineer must approve, and an AWS SQS, Lambda and S3 archive.',
+            categories: ['AI / LLM', 'Platform'],
+            tags: ['Next.js', 'TypeScript', 'Supabase', 'pgvector', 'OpenAI', 'Claude', 'Gemini', 'AWS'],
+            icon: Siren,
+            link: 'https://github.com/rajnighevariya/opsresolve-ai'
+        },
         {
             title: 'Live Call Monitoring',
             desc: 'Real-time call analytics for restaurant customer calls: a Node.js microservices pipeline processing live call transcripts, with a React.js dashboard for monitoring and reporting. Python and LLMs structure the conversations for sentiment analysis and speech-to-text.',

@@ -16,6 +16,7 @@
 
 ## Case studies
 
+- OpsResolve AI (https://github.com/rajnighevariya/opsresolve-ai): AI-powered incident investigation, operational intelligence and controlled remediation. Next.js and TypeScript, Supabase Auth and Row Level Security, RAG over runbooks with OpenAI embeddings and pgvector, OpenAI/Claude/Gemini advice behind a validated response contract with human approval, AWS SQS, Lambda and S3 archive defined with SAM, GitHub Actions CI with Playwright tests.
 - Hospital Management System: microservices healthcare data platform with PostgreSQL and MongoDB, Kafka streaming, Redis caching and Python/LLM predictive analytics on AWS.
 - E-commerce Sales Data Pipeline: Python ETL pipeline into PostgreSQL with data cleaning, sales and customer analysis in Pandas and NumPy, and optimised SQL reporting.
 - Live Call Monitoring: real-time call analytics for restaurants with Node.js microservices, a React.js dashboard, and Python/LLM sentiment analysis and speech-to-text on AWS.

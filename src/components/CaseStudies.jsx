@@ -1,10 +1,41 @@
-import { PhoneCall, Hospital, Database } from 'lucide-react';
+import { PhoneCall, Hospital, Database, Siren } from 'lucide-react';
 
 // Each case study is built from what the live product publicly shows.
 // TODO: add a real `result` for each (e.g. users, orders, time to launch).
 // A case study only shows its result line when `result` is filled in.
 // TODO: confirm each `stack` line matches what you actually used.
 const caseStudies = [
+    {
+        title: 'OpsResolve AI',
+        summary: 'AI-powered incident investigation, operational intelligence and controlled remediation.',
+        icon: Siren,
+        img: '/assets/opsresolve/recovery.webp',
+        imgAlt: 'OpsResolve AI incident view with the matched runbook and the activity timeline',
+        link: 'https://github.com/rajnighevariya/opsresolve-ai',
+        linkLabel: 'View code on GitHub',
+        brief: 'On-call engineers need one place to record an outage, investigate it with the right runbook and get AI help, without letting the AI change anything on its own.',
+        built: [
+            'Next.js and React app in strict TypeScript, with an incident lifecycle (investigating, monitoring, resolved) that PostgreSQL enforces and records in the same transaction',
+            'Supabase Auth and team workspaces with viewer and responder roles, isolated with Row Level Security on every table',
+            'AI review with OpenAI, Anthropic Claude or Gemini behind one validated (Zod) response contract, with request timeouts and a daily per-user quota',
+            'RAG over runbooks using OpenAI embeddings and pgvector, falling back to offline keyword matching',
+            'Controlled remediation: the AI only suggests a cause and a check, and an engineer must approve it before it enters the timeline',
+            'AWS archive defined with SAM: an SQS queue and Lambda worker write resolved reports to encrypted, private S3, with a dead-letter queue and CloudWatch alarm',
+            'GitHub Actions CI running lint, type checks, SQL tests of every migration in PGlite, Playwright end-to-end tests and a production build'
+        ],
+        stack: 'Next.js, React, TypeScript, Supabase, PostgreSQL, pgvector, OpenAI, Claude, Gemini, AWS SQS, Lambda, S3, GitHub Actions, Playwright',
+        result: '',
+        tested: 'Tested locally: every migration runs in embedded PostgreSQL with permission and vector search checks, Playwright covers desktop and mobile workflows, and sign-in and AI review run against simulated responses. Hosted deployment and live provider checks are still pending.',
+        walkthroughTitle: 'From alert to resolution: a payment queue is falling behind',
+        walkthrough: [
+            { img: '/assets/opsresolve/triage.webp', title: 'Triage', caption: 'Incidents are grouped by status, with the selected report alongside the queue.' },
+            { img: '/assets/opsresolve/runbook.webp', title: 'Runbook', caption: 'The app matches the report to the worker backlog checklist. First step: compare incoming jobs with worker throughput.' },
+            { img: '/assets/opsresolve/investigation.webp', title: 'Investigation', caption: 'Offline, the preview uses the checklist. In a connected workspace, the model reads the matched runbook and suggests a check.' },
+            { img: '/assets/opsresolve/review.webp', title: 'Human review', caption: 'The engineer approves the diagnostic check. The timeline records the decision and the incident stays open.' },
+            { img: '/assets/opsresolve/evidence.webp', title: 'Evidence', caption: 'Workers process fewer jobs than they receive, so the observed rates go into the timeline for the next responder.' },
+            { img: '/assets/opsresolve/monitoring.webp', title: 'Monitoring', caption: 'After the workers recover, the incident moves to monitoring until the backlog is confirmed clear, then it is resolved and exported.' }
+        ]
+    },
     {
         title: 'Hospital Management System',
         summary: 'A healthcare data platform for managing hospital data and predicting outcomes.',
@@ -120,7 +151,7 @@ const CaseStudies = () => {
                             <div className="browser case-shot">
                                 <div className="browser-bar"><span /><span /><span /></div>
                                 {cs.img ? (
-                                    <img src={cs.img} alt={`${cs.title} screenshot`} loading="lazy" />
+                                    <img src={cs.img} alt={cs.imgAlt || `${cs.title} screenshot`} loading="lazy" />
                                 ) : (
                                     <div className="work-placeholder"><cs.icon size={64} aria-hidden="true" /></div>
                                 )}
@@ -144,12 +175,31 @@ const CaseStudies = () => {
 
                                 <p className="case-stack">Built with {cs.stack}</p>
 
+                                {cs.tested && <p className="case-tested">{cs.tested}</p>}
+
                                 {cs.link && (
                                     <a href={cs.link} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-small">
                                         {cs.linkLabel}
                                     </a>
                                 )}
                             </div>
+
+                            {cs.walkthrough && (
+                                <div className="walkthrough">
+                                    <h4 className="walkthrough-title">{cs.walkthroughTitle}</h4>
+                                    <ol className="walkthrough-steps">
+                                        {cs.walkthrough.map((step) => (
+                                            <li key={step.title} className="walkthrough-step">
+                                                <div className="browser">
+                                                    <img src={step.img} alt={`${cs.title}: ${step.title}`} loading="lazy" />
+                                                </div>
+                                                <h5>{step.title}</h5>
+                                                <p>{step.caption}</p>
+                                            </li>
+                                        ))}
+                                    </ol>
+                                </div>
+                            )}
                         </article>
                     ))}
                 </div>
