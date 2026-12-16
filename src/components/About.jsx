@@ -1,6 +1,6 @@
 const stats = [
     { number: '6+', label: 'Years of professional experience' },
-    { number: '5', label: 'Companies, including a US AI startup' },
+    { number: '5', label: 'Companies worked with' },
 ];
 
 const About = () => {
