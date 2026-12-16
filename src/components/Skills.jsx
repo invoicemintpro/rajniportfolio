@@ -1,105 +1,63 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { MonitorSmartphone, Smartphone, Sparkles, CloudCog } from 'lucide-react';
+
+const services = [
+    {
+        icon: MonitorSmartphone,
+        title: 'Websites and web apps',
+        desc: 'Fast, search-friendly websites and web apps, from online stores to admin dashboards and booking systems.',
+        tech: 'React, Next.js, Node.js, PostgreSQL'
+    },
+    {
+        icon: Smartphone,
+        title: 'Mobile apps',
+        desc: 'Android and iOS apps built with React Native, including real-time features, and published to the app stores.',
+        tech: 'React Native, Socket.io, Firebase'
+    },
+    {
+        icon: Sparkles,
+        title: 'AI and automation',
+        desc: 'Chatbots, LLM features and Python automations that answer customers and take repetitive work off your team.',
+        tech: 'Python, LLMs, LangChain'
+    },
+    {
+        icon: CloudCog,
+        title: 'Cloud and DevOps',
+        desc: 'Deployment, scaling and CI/CD on AWS and GCP, so your product stays fast and online as it grows.',
+        tech: 'AWS, GCP, Docker'
+    }
+];
+
+const toolbox = [
+    'JavaScript', 'TypeScript', 'React', 'Next.js', 'React Native', 'Node.js', 'Python',
+    'MongoDB', 'PostgreSQL', 'MySQL', 'Socket.io', 'WebSockets', 'SIP / VoIP',
+    'AWS', 'GCP', 'Docker', 'Firebase', 'LLMs'
+];
 
 const Skills = () => {
-    const skills = [
-        { name: 'Node.js', level: '90%' },
-        { name: 'Javascript', level: '95%' },
-        { name: 'React Native', level: '90%' },
-        { name: 'React.js', level: '90%' },
-        { name: 'Next.js', level: '85%' },
-        { name: 'Python', level: '80%' },
-        { name: 'MongoDB', level: '85%' },
-        { name: 'PostgreSQL', level: '80%' },
-        { name: 'MySQL', level: '80%' },
-        { name: 'Socket.io', level: '90%' },
-        { name: 'Websocket', level: '90%' },
-        { name: 'SIP', level: '75%' }
-    ];
-
-    const techIcons = [
-        { name: 'Node.js', color: '#339933' },
-        { name: 'Javascript', color: '#F7DF1E' },
-        { name: 'React Native', color: '#61DAFB' },
-        { name: 'React', color: '#61DAFB' },
-        { name: 'Next.js', color: '#ffffff' },
-        { name: 'Python', color: '#3776AB' },
-        { name: 'MongoDB', color: '#47A248' },
-        { name: 'PostgreSQL', color: '#4169E1' },
-        { name: 'MySQL', color: '#4479A1' },
-        { name: 'Socket.io', color: '#ffffff' },
-        { name: 'AWS', color: '#FF9900' },
-        { name: 'GCP', color: '#4285F4' },
-        { name: 'Docker', color: '#2496ED' },
-        { name: 'LLM / AI', color: '#10A37F' }
-    ];
-
     return (
-        <section id="skills" className="section">
+        <section id="services" className="section section-tint">
             <div className="container">
-                <h2 className="section-title">What I Do</h2>
-                <div className="skills-grid">
-                    <motion.div 
-                        className="skills-image"
-                        initial={{ opacity: 0, x: -50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
-                    >
-                        <img src="/assets/skills.webp" alt="Skills Illustration" />
-                    </motion.div>
-                    
-                    <motion.div 
-                        className="skills-content"
-                        initial={{ opacity: 0, x: 50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
-                    >
-                        <h3 className="skills-subtitle">Full Stack Development</h3>
-                        <div className="tech-stack-icons">
-                            {techIcons.map((icon, index) => (
-                                <motion.div 
-                                    key={index}
-                                    className="tech-icon-wrapper"
-                                    whileHover={{ scale: 1.2, color: icon.color }}
-                                    title={icon.name}
-                                >
-                                    <span className="tech-icon-label">{icon.name}</span>
-                                </motion.div>
-                            ))}
-                        </div>
-                        <ul className="skills-list">
-                            <li>⚡ Develop highly interactive Front end / User Interfaces for your web and mobile applications</li>
-                            <li>⚡ Progressive Web Applications ( PWA ) in normal and SPA Stacks</li>
-                            <li>⚡ Integration of third party services such as Firebase/ AWS / Digital Ocean</li>
-                            <li>⚡ AI chatbots, LLM integrations and Python automations that save your team hours</li>
-                            <li>⚡ Cloud deployment and CI/CD on AWS and GCP with Docker</li>
-                        </ul>
-                    </motion.div>
+                <div className="section-head">
+                    <h2 className="section-title">What I can build for you</h2>
+                    <p className="section-lede">One developer for the whole product: front end, back end, mobile, AI and the cloud it runs on.</p>
                 </div>
 
-                <div className="proficiency-section">
-                    <h2 className="section-title" style={{ marginTop: '4rem' }}>Proficiency</h2>
-                    <div className="proficiency-grid">
-                        {skills.slice(0, 8).map((skill, index) => (
-                            <div key={index} className="proficiency-item">
-                                <div className="proficiency-info">
-                                    <span>{skill.name}</span>
-                                    <span>{skill.level}</span>
-                                </div>
-                                <div className="proficiency-bar-bg">
-                                    <motion.div 
-                                        className="proficiency-bar-fill"
-                                        initial={{ width: 0 }}
-                                        whileInView={{ width: skill.level }}
-                                        viewport={{ once: true }}
-                                        transition={{ duration: 1, delay: index * 0.1 }}
-                                    />
-                                </div>
-                            </div>
-                        ))}
-                    </div>
+                <div className="services-grid">
+                    {services.map(({ icon: Icon, title, desc, tech }) => (
+                        <article key={title} className="service">
+                            <div className="service-icon"><Icon size={26} aria-hidden="true" /></div>
+                            <h3>{title}</h3>
+                            <p>{desc}</p>
+                            <p className="service-tech">{tech}</p>
+                        </article>
+                    ))}
+                </div>
+
+                <div className="toolbox">
+                    <h3 className="toolbox-title">Tools I use</h3>
+                    <ul className="toolbox-list">
+                        {toolbox.map((t) => <li key={t}>{t}</li>)}
+                    </ul>
                 </div>
             </div>
         </section>

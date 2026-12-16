@@ -1,71 +1,52 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { useState } from 'react';
 
 const Contact = () => {
-    const [status, setStatus] = useState('Send Message');
-    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [status, setStatus] = useState('idle');
 
+    // TODO: this form does not send messages anywhere yet.
+    // Connect it to an email service (e.g. Web3Forms) before relying on it.
     const handleSubmit = (e) => {
         e.preventDefault();
-        setIsSubmitting(true);
-        setStatus('Sending...');
-
+        setStatus('sending');
         setTimeout(() => {
-            setStatus('Message Sent!');
-            setIsSubmitting(false);
+            setStatus('sent');
             e.target.reset();
-            
-            setTimeout(() => {
-                setStatus('Send Message');
-            }, 3000);
+            setTimeout(() => setStatus('idle'), 3000);
         }, 1500);
     };
 
+    const label = { idle: 'Send message', sending: 'Sending…', sent: 'Message sent' }[status];
+
     return (
-        <section id="contact">
+        <section id="contact" className="section">
             <div className="container">
-                <h2 className="section-title">Get In Touch</h2>
-                <motion.div 
-                    className="contact-container glass" 
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                >
-                    <form onSubmit={handleSubmit}>
-                        <div className="form-group">
-                            <input 
-                                type="text" 
-                                placeholder="Your Name" 
-                                required 
-                            />
-                        </div>
-                        <div className="form-group">
-                            <input 
-                                type="email" 
-                                placeholder="Your Email" 
-                                required 
-                            />
-                        </div>
-                        <div className="form-group">
-                            <textarea 
-                                rows="5" 
-                                placeholder="Your Message" 
-                                required 
-                            ></textarea>
-                        </div>
-                        <button 
-                            type="submit" 
-                            className="btn btn-primary" 
-                            disabled={isSubmitting}
-                            style={{ 
-                                background: status === 'Message Sent!' ? '#22c55e' : 'var(--accent-color)',
-                                width: '100%'
-                            }}
+                <div className="contact-panel">
+                    <div className="contact-intro">
+                        <h2 className="contact-title">Have a project in mind?</h2>
+                        <p>Tell me what you want to build: a new app, an AI feature, or help with an existing product. I'll get back to you with questions and next steps.</p>
+                    </div>
+                    <form className="contact-form" onSubmit={handleSubmit}>
+                        <label>
+                            <span>Your name</span>
+                            <input type="text" name="name" autoComplete="name" required />
+                        </label>
+                        <label>
+                            <span>Email</span>
+                            <input type="email" name="email" autoComplete="email" required />
+                        </label>
+                        <label>
+                            <span>About your project</span>
+                            <textarea name="message" rows="5" required />
+                        </label>
+                        <button
+                            type="submit"
+                            className={`btn btn-sun ${status === 'sent' ? 'is-sent' : ''}`}
+                            disabled={status === 'sending'}
                         >
-                            {status}
+                            {label}
                         </button>
                     </form>
-                </motion.div>
+                </div>
             </div>
         </section>
     );

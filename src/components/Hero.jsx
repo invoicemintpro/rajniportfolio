@@ -1,50 +1,66 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+const shots = [
+    { src: '/assets/poker.webp', alt: 'Global Poker Heads Up multiplayer game', rotate: 6, x: '22%', y: '0%' },
+    { src: '/assets/holiday.webp', alt: 'Holiday Wholesale e-commerce store', rotate: -6, x: '0%', y: '22%' },
+    { src: '/assets/invoice.webp', alt: 'InvoiceMint Pro invoicing app', rotate: 2, x: '16%', y: '48%' }
+];
+
+const clients = [
+    'Holiday Wholesale',
+    'InvoiceMint Pro',
+    'Spenmon',
+    'LiftMyTraffic',
+    'New India Cooling',
+    'The Scented Bohemian',
+    'Travel By Kelly',
+    'Contributor Company'
+];
 
 const Hero = () => {
     return (
         <section id="home" className="hero">
-            <div className="container hero-container">
-                <motion.div 
-                    className="hero-content"
-                    initial={{ opacity: 0, x: -50 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 1 }}
-                >
-                    <h1 className="hero-title">Hi all, I'm Rajni <span className="wave">👋</span></h1>
-                    <p className="hero-subtitle">
-                        Full Stack, AI &amp; Cloud Developer. I build fast web apps, mobile apps and AI-powered tools that help businesses grow, using React, Next.js, Node.js, Python, AWS and GCP.
+            <div className="container hero-grid">
+                <div className="hero-copy">
+                    <h1 className="hero-title">
+                        I build the apps, AI tools and cloud systems your business runs on.
+                    </h1>
+                    <p className="hero-lede">
+                        I'm Rajni, a full stack developer working with React, Next.js, Node.js, Python, AWS and GCP.
+                        I take products from the first idea to something your customers use every day.
                     </p>
-                    
-                    {/* <div className="social-links hidden">
-                        <a href="#" className="social-icon github" title="Github">GitHub</a>
-                        <a href="#" className="social-icon linkedin" title="LinkedIn">LinkedIn</a>
-                        <a href="#" className="social-icon twitter" title="Twitter">Twitter</a>
-                    </div> */}
-
-                    <div className="hero-btns">
-                        <a href="#contact" className="btn btn-primary">Hire Me</a>
-                        <a href="#portfolio" className="btn btn-secondary">View My Work</a>
+                    <div className="hero-actions">
+                        <a href="#contact" className="btn btn-primary">Start a project</a>
+                        <a href="#work" className="btn btn-ghost">See my work</a>
                     </div>
-                </motion.div>
+                </div>
 
-                <motion.div 
-                    className="hero-image"
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 1 }}
-                >
-                    <img src="/assets/hero.webp" alt="Hero Illustration" />
-                </motion.div>
+                <div className="hero-stack" aria-hidden="true">
+                    {shots.map((shot, i) => (
+                        <figure
+                            key={shot.src}
+                            className="browser hero-shot"
+                            style={{
+                                left: shot.x,
+                                top: shot.y,
+                                zIndex: i + 1,
+                                '--r': `${shot.rotate}deg`,
+                                animationDelay: `${0.2 + i * 0.16}s`
+                            }}
+                        >
+                            <div className="browser-bar"><span /><span /><span /></div>
+                            <img src={shot.src} alt={shot.alt} />
+                        </figure>
+                    ))}
+                </div>
             </div>
-            
-            <motion.div 
-                className="scroll-indicator"
-                animate={{ y: [0, 10, 0] }}
-                transition={{ duration: 2, repeat: Infinity }}
-            >
-                <div className="mouse"></div>
-            </motion.div>
+
+            <div className="container clients">
+                <p className="clients-label">Products I've built and shipped</p>
+                <ul className="clients-list">
+                    {clients.map((name) => (
+                        <li key={name}>{name}</li>
+                    ))}
+                </ul>
+            </div>
         </section>
     );
 };

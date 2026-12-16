@@ -1,5 +1,3 @@
-import React from 'react';
-import { motion } from 'framer-motion';
 import { Database, Brain, Bot, Code2, Wallet, Hospital, Cloud, CloudCog, Container, GitBranch } from 'lucide-react';
 
 const Portfolio = () => {
@@ -145,81 +143,77 @@ const Portfolio = () => {
         }
     ];
 
-    const renderTechCards = (list) => list.map((project, index) => {
-        const Icon = project.icon;
-        const Tag = project.link ? motion.a : motion.div;
-        const linkProps = project.link
-            ? { href: project.link, target: '_blank', rel: 'noopener noreferrer' }
-            : {};
-        return (
-            <Tag
-                key={project.title}
-                {...linkProps}
-                className="ai-card glass"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: index * 0.1 }}
-                whileHover={{ y: -10, borderColor: 'var(--accent-color)' }}
-            >
-                <div className="ai-card-icon"><Icon size={32} /></div>
-                <span className="ai-card-category">{project.category}</span>
-                <h3>{project.title}</h3>
-                <p>{project.desc}</p>
-                <div className="ai-card-tags">
-                    {project.tags.map((tag) => (
-                        <span key={tag} className="ai-tag">{tag}</span>
-                    ))}
-                </div>
-            </Tag>
-        );
-    });
+    const linkLabel = (url) => {
+        if (url.includes('play.google.com')) return 'View on Google Play';
+        return 'Visit site';
+    };
+
+    const renderList = (list) => (
+        <ul className="stack-list">
+            {list.map((project) => {
+                const Icon = project.icon;
+                return (
+                    <li key={project.title} className="stack-item">
+                        <div className="stack-icon"><Icon size={22} aria-hidden="true" /></div>
+                        <div>
+                            <h4>
+                                {project.link
+                                    ? <a href={project.link} target="_blank" rel="noopener noreferrer">{project.title}</a>
+                                    : project.title}
+                            </h4>
+                            <p>{project.desc}</p>
+                            <p className="stack-tags">{project.tags.join(', ')}</p>
+                        </div>
+                    </li>
+                );
+            })}
+        </ul>
+    );
 
     return (
-        <section id="portfolio">
+        <section id="work" className="section">
             <div className="container">
-                <h2 className="section-title">AI/ML Projects</h2>
-                <div className="portfolio-grid ai-grid">
-                    {renderTechCards(aiProjects)}
+                <div className="section-head">
+                    <h2 className="section-title">Selected work</h2>
+                    <p className="section-lede">Live products I've designed, built and launched for clients and for myself.</p>
                 </div>
 
-                <h2 className="section-title" style={{ marginTop: '5rem' }}>Cloud &amp; DevOps Projects</h2>
-                <div className="portfolio-grid ai-grid">
-                    {renderTechCards(cloudProjects)}
-                </div>
-
-                <h2 className="section-title" style={{ marginTop: '5rem' }}>Portfolio</h2>
-                <div className="portfolio-grid">
-                    {projects.map((project, index) => {
-                        const Tag = project.link ? motion.a : motion.div;
+                <div className="work-grid">
+                    {[...projects].sort((a, b) => Boolean(b.img) - Boolean(a.img)).map((project) => {
+                        const Icon = project.icon;
+                        const Wrapper = project.link ? 'a' : 'div';
                         const linkProps = project.link
                             ? { href: project.link, target: '_blank', rel: 'noopener noreferrer' }
                             : {};
-                        const Icon = project.icon;
                         return (
-                            <Tag
-                                key={project.title}
-                                {...linkProps}
-                                className="project-card glass"
-                                initial={{ opacity: 0, y: 30 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.8, delay: index * 0.1 }}
-                                whileHover={{ y: -10, borderColor: 'var(--accent-color)' }}
-                                style={{ textDecoration: 'none', display: 'block' }}
-                            >
-                                {project.img ? (
-                                    <img src={project.img} alt={project.title} className="project-img" />
-                                ) : (
-                                    <div className="project-img project-icon-bg"><Icon size={96} /></div>
-                                )}
-                                <div className="project-info">
-                                    <h3>{project.title}</h3>
-                                    <p>{project.desc}</p>
+                            <Wrapper key={project.title} className="work-item" {...linkProps}>
+                                <div className="browser work-frame">
+                                    <div className="browser-bar"><span /><span /><span /></div>
+                                    {project.img ? (
+                                        <img src={project.img} alt={`${project.title} screenshot`} loading="lazy" />
+                                    ) : (
+                                        <div className="work-placeholder"><Icon size={56} aria-hidden="true" /></div>
+                                    )}
                                 </div>
-                            </Tag>
+                                <div className="work-meta">
+                                    <h3>{project.title}</h3>
+                                    {project.link && <span className="work-link">{linkLabel(project.link)}</span>}
+                                </div>
+                                <p className="work-desc">{project.desc}</p>
+                            </Wrapper>
                         );
                     })}
+                </div>
+
+                <div className="stack-columns">
+                    <div>
+                        <h3 className="stack-heading">AI, data and automation</h3>
+                        {renderList(aiProjects)}
+                    </div>
+                    <div>
+                        <h3 className="stack-heading">Cloud and DevOps</h3>
+                        {renderList(cloudProjects)}
+                    </div>
                 </div>
             </div>
         </section>

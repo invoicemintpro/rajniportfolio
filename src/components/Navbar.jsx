@@ -1,49 +1,49 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+
+const navLinks = [
+    { name: 'Work', id: 'work' },
+    { name: 'Services', id: 'services' },
+    { name: 'Experience', id: 'journey' },
+    { name: 'About', id: 'about' }
+];
 
 const Navbar = () => {
     const [activeSection, setActiveSection] = useState('home');
+    const [scrolled, setScrolled] = useState(false);
 
     useEffect(() => {
         const handleScroll = () => {
-            const sections = ['home', 'about', 'skills', 'journey', 'portfolio', 'contact'];
+            setScrolled(window.scrollY > 12);
             let current = 'home';
-            
-            for (const section of sections) {
-                const element = document.getElementById(section);
-                if (element && window.pageYOffset >= element.offsetTop - 300) {
-                    current = section;
-                }
+            for (const id of ['home', ...navLinks.map((l) => l.id), 'contact']) {
+                const el = document.getElementById(id);
+                if (el && window.scrollY >= el.offsetTop - 200) current = id;
             }
             setActiveSection(current);
         };
-
-        window.addEventListener('scroll', handleScroll);
+        handleScroll();
+        window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    const navLinks = [
-        { name: 'Home', href: '#home' },
-        { name: 'About', href: '#about' },
-        { name: 'Skills', href: '#skills' },
-        { name: 'Journey', href: '#journey' },
-        { name: 'Portfolio', href: '#portfolio' },
-        { name: 'Contact', href: '#contact' }
-    ];
-
     return (
-        <nav className="navbar">
-            <div className="nav-pill">
-                {navLinks.map((link) => (
-                    <a 
-                        key={link.name}
-                        href={link.href}
-                        className={`nav-link ${activeSection === link.href.substring(1) ? 'active' : ''}`}
-                    >
-                        {link.name}
-                    </a>
-                ))}
+        <header className={`navbar ${scrolled ? 'is-scrolled' : ''}`}>
+            <div className="container navbar-inner">
+                <a href="#home" className="wordmark">Rajni<span>.</span></a>
+                <nav className="nav-links" aria-label="Main">
+                    {navLinks.map((link) => (
+                        <a
+                            key={link.id}
+                            href={`#${link.id}`}
+                            className={activeSection === link.id ? 'active' : ''}
+                        >
+                            {link.name}
+                        </a>
+                    ))}
+                </nav>
+                <a href="#contact" className="btn btn-primary btn-small">Hire me</a>
             </div>
-        </nav>
+        </header>
     );
 };
 

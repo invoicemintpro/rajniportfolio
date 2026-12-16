@@ -1,10 +1,9 @@
-import React from 'react';
-
 const Footer = () => {
     return (
-        <footer style={{ textAlign: 'center', padding: '4rem 0', color: 'var(--text-secondary)', borderTop: '1px solid var(--glass-border)' }}>
-            <div className="container">
+        <footer className="footer">
+            <div className="container footer-inner">
                 <p>&copy; {new Date().getFullYear()} Rajni. All rights reserved.</p>
+                <a href="#home">Back to top</a>
             </div>
         </footer>
     );
