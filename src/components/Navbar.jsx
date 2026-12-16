@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 
 const navLinks = [
+    { name: 'Case studies', id: 'case-studies' },
     { name: 'Work', id: 'work' },
     { name: 'Services', id: 'services' },
     { name: 'Experience', id: 'journey' },
