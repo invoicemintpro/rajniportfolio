@@ -1,8 +1,21 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Database, Brain, Bot, Code2, Wallet, Hospital } from 'lucide-react';
 
 const Portfolio = () => {
     const projects = [
+        {
+            title: 'Spenmon',
+            desc: 'Personal finance app to track spending and manage money.',
+            icon: Wallet,
+            link: 'https://spenmon.com/'
+        },
+        {
+            title: 'Hospital Management System',
+            desc: 'Manages patients, appointments, doctors and billing for a hospital.',
+            icon: Hospital,
+            link: ''
+        },
         {
             title: 'Holiday Wholesale App',
             desc: 'React Native B2B Dropshipping and Wholesale e-commerce mobile application.',
@@ -60,32 +73,110 @@ const Portfolio = () => {
         }
     ];
 
+    // TODO: replace descriptions/tags/links with your real project details
+    const aiProjects = [
+        {
+            title: 'Data Engineering Pipeline',
+            category: 'Data Engineering',
+            desc: 'Scalable ETL pipeline that ingests, cleans and transforms raw data into an analytics-ready warehouse.',
+            tags: ['Python', 'Apache Spark', 'Airflow', 'SQL'],
+            icon: Database,
+            link: ''
+        },
+        {
+            title: 'AI Prediction Model',
+            category: 'AI / Machine Learning',
+            desc: 'Machine learning model trained on real-world data to predict outcomes, with feature engineering and evaluation.',
+            tags: ['Python', 'Scikit-learn', 'Pandas', 'NumPy'],
+            icon: Brain,
+            link: ''
+        },
+        {
+            title: 'Chatbot Project',
+            category: 'LLM / Generative AI',
+            desc: 'AI chatbot powered by a large language model that answers user questions in natural language.',
+            tags: ['Python', 'LLM', 'LangChain', 'Vector DB'],
+            icon: Bot,
+            link: ''
+        },
+        {
+            title: 'Automation Project',
+            category: 'Python Automation',
+            desc: 'Python automation that removes repetitive manual work through scripts, scheduled jobs and API integrations.',
+            tags: ['Python', 'FastAPI', 'BeautifulSoup', 'REST APIs'],
+            icon: Code2,
+            link: ''
+        }
+    ];
+
     return (
         <section id="portfolio">
             <div className="container">
-                <h2 className="section-title">Portfolio</h2>
-                <div className="portfolio-grid">
-                    {projects.map((project, index) => (
-                        <motion.a
-                            key={index}
-                            href={project.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="project-card glass"
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.8, delay: index * 0.1 }}
-                            whileHover={{ y: -10, borderColor: 'var(--accent-color)' }}
-                            style={{ textDecoration: 'none', display: 'block' }}
-                        >
-                            <img src={project.img} alt={project.title} className="project-img" />
-                            <div className="project-info">
+                <h2 className="section-title">AI/ML Projects</h2>
+                <div className="portfolio-grid ai-grid">
+                    {aiProjects.map((project, index) => {
+                        const Icon = project.icon;
+                        const Tag = project.link ? motion.a : motion.div;
+                        const linkProps = project.link
+                            ? { href: project.link, target: '_blank', rel: 'noopener noreferrer' }
+                            : {};
+                        return (
+                            <Tag
+                                key={project.title}
+                                {...linkProps}
+                                className="ai-card glass"
+                                initial={{ opacity: 0, y: 30 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.8, delay: index * 0.1 }}
+                                whileHover={{ y: -10, borderColor: 'var(--accent-color)' }}
+                            >
+                                <div className="ai-card-icon"><Icon size={32} /></div>
+                                <span className="ai-card-category">{project.category}</span>
                                 <h3>{project.title}</h3>
                                 <p>{project.desc}</p>
-                            </div>
-                        </motion.a>
-                    ))}
+                                <div className="ai-card-tags">
+                                    {project.tags.map((tag) => (
+                                        <span key={tag} className="ai-tag">{tag}</span>
+                                    ))}
+                                </div>
+                            </Tag>
+                        );
+                    })}
+                </div>
+
+                <h2 className="section-title" style={{ marginTop: '5rem' }}>Portfolio</h2>
+                <div className="portfolio-grid">
+                    {projects.map((project, index) => {
+                        const Tag = project.link ? motion.a : motion.div;
+                        const linkProps = project.link
+                            ? { href: project.link, target: '_blank', rel: 'noopener noreferrer' }
+                            : {};
+                        const Icon = project.icon;
+                        return (
+                            <Tag
+                                key={project.title}
+                                {...linkProps}
+                                className="project-card glass"
+                                initial={{ opacity: 0, y: 30 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.8, delay: index * 0.1 }}
+                                whileHover={{ y: -10, borderColor: 'var(--accent-color)' }}
+                                style={{ textDecoration: 'none', display: 'block' }}
+                            >
+                                {project.img ? (
+                                    <img src={project.img} alt={project.title} className="project-img" />
+                                ) : (
+                                    <div className="project-img project-icon-bg"><Icon size={96} /></div>
+                                )}
+                                <div className="project-info">
+                                    <h3>{project.title}</h3>
+                                    <p>{project.desc}</p>
+                                </div>
+                            </Tag>
+                        );
+                    })}
                 </div>
             </div>
         </section>
