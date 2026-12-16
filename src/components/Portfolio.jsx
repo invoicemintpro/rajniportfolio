@@ -181,11 +181,6 @@ const Portfolio = () => {
                     })}
                 </div>
 
-                <p className="work-note">
-                    These are the products I can share publicly. I've also built and deployed many more apps for
-                    clients that are under confidentiality agreements, so they aren't shown here.
-                </p>
-
                 <div className="stack-section">
                     <h3 className="stack-heading">Data, platform and AI projects</h3>
                     <div className="filters" role="group" aria-label="Filter projects by category">

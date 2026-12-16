@@ -624,15 +624,6 @@ a.work-item:hover .work-link {
   column-gap: 3rem;
 }
 
-.work-note {
-  margin-top: 3.5rem;
-  padding: 1.25rem 1.5rem;
-  max-width: 70ch;
-  border-left: 4px solid var(--sun);
-  background: var(--paper);
-  color: var(--slate);
-}
-
 .filters {
   display: flex;
   flex-wrap: wrap;
