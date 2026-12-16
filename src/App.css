@@ -444,7 +444,7 @@ a {
   gap: 6rem;
 }
 
-.case {
+.case-main {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
   gap: 4rem;
@@ -534,8 +534,7 @@ a {
 }
 
 .walkthrough {
-  grid-column: 1 / -1;
-  margin-top: 1rem;
+  margin-top: 4rem;
   padding-top: 2.5rem;
   border-top: 2px solid var(--ink);
 }
@@ -545,50 +544,92 @@ a {
   font-weight: 800;
 }
 
-.walkthrough-steps {
+.walkthrough-scroller {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2.5rem 2rem;
-  margin-top: 1.75rem;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 4rem;
+  margin-top: 2rem;
+}
+
+.walkthrough-stage {
+  position: sticky;
+  top: 110px;
+  align-self: start;
+}
+
+.walkthrough-frames {
+  position: relative;
+  aspect-ratio: 640 / 345;
+  background: var(--paper);
+}
+
+.walkthrough-frames img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  transition: opacity 0.45s var(--ease);
+}
+
+.walkthrough-frames img.is-active {
+  opacity: 1;
+}
+
+.walkthrough-progress {
+  margin-top: 1rem;
+  font-weight: 600;
+  color: var(--cobalt);
+}
+
+.walkthrough-steps {
   counter-reset: step;
 }
 
 .walkthrough-step {
   counter-increment: step;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 55vh;
+  opacity: 0.35;
+  transition: opacity 0.3s var(--ease);
 }
 
-.walkthrough-step .browser {
-  box-shadow: 0 14px 30px -22px rgba(21, 23, 61, 0.4);
+.walkthrough-step.is-active {
+  opacity: 1;
 }
 
-.walkthrough-step img {
-  width: 100%;
-  aspect-ratio: auto;
-  height: auto;
+.walkthrough-inline {
+  display: none;
 }
 
 .walkthrough-step h5 {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  margin-top: 1rem;
-  font: 700 1.1rem/1.2 var(--font-display);
+  gap: 0.7rem;
+  font: 700 1.6rem/1.2 var(--font-display);
 }
 
 .walkthrough-step h5::before {
   content: counter(step);
   display: grid;
   place-items: center;
-  width: 1.7rem;
-  height: 1.7rem;
+  flex-shrink: 0;
+  width: 2.1rem;
+  height: 2.1rem;
   border-radius: 50%;
   background: var(--sun);
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 .walkthrough-step p {
-  margin-top: 0.4rem;
-  font-size: 0.95rem;
+  margin-top: 0.6rem;
+  max-width: 40ch;
+  font-size: 1.1rem;
   color: var(--slate);
 }
 
@@ -1068,7 +1109,7 @@ a.work-item:hover .work-link {
     margin-top: 1.5rem;
   }
 
-  .case {
+  .case-main {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
@@ -1081,8 +1122,31 @@ a.work-item:hover .work-link {
     position: static;
   }
 
-  .walkthrough-steps {
-    grid-template-columns: repeat(2, 1fr);
+  .walkthrough-scroller {
+    display: block;
+  }
+
+  .walkthrough-stage {
+    display: none;
+  }
+
+  .walkthrough-inline {
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .walkthrough-inline img {
+    aspect-ratio: auto;
+  }
+
+  .walkthrough-step {
+    min-height: 0;
+    opacity: 1;
+    margin-bottom: 2.75rem;
+  }
+
+  .walkthrough-step h5 {
+    font-size: 1.25rem;
   }
 
   .stack-section .stack-list,
@@ -1117,8 +1181,7 @@ a.work-item:hover .work-link {
 
   .work-grid,
   .services-grid,
-  .skill-groups,
-  .walkthrough-steps {
+  .skill-groups {
     grid-template-columns: 1fr;
   }
 

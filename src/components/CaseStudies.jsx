@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { PhoneCall, Hospital, Database, Siren } from 'lucide-react';
 
 // Each case study is built from what the live product publicly shows.
@@ -136,6 +137,69 @@ const caseStudies = [
     }
 ];
 
+// On wide screens the screenshot stays pinned and changes as each step scrolls
+// into the middle of the screen. On phones each step shows its own screenshot.
+const Walkthrough = ({ title, steps, caseTitle }) => {
+    const [active, setActive] = useState(0);
+    const stepRefs = useRef([]);
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) setActive(Number(entry.target.dataset.index));
+                });
+            },
+            { rootMargin: '-45% 0px -45% 0px' }
+        );
+        stepRefs.current.forEach((el) => el && observer.observe(el));
+        return () => observer.disconnect();
+    }, []);
+
+    return (
+        <div className="walkthrough">
+            <h4 className="walkthrough-title">{title}</h4>
+            <div className="walkthrough-scroller">
+                <div className="walkthrough-stage">
+                    <div className="browser">
+                        <div className="browser-bar"><span /><span /><span /></div>
+                        <div className="walkthrough-frames">
+                            {steps.map((step, i) => (
+                                <img
+                                    key={step.title}
+                                    src={step.img}
+                                    alt={i === active ? `${caseTitle}: ${step.title}` : ''}
+                                    className={i === active ? 'is-active' : ''}
+                                />
+                            ))}
+                        </div>
+                    </div>
+                    <p className="walkthrough-progress" aria-live="polite">
+                        Step {active + 1} of {steps.length}: {steps[active].title}
+                    </p>
+                </div>
+
+                <ol className="walkthrough-steps">
+                    {steps.map((step, i) => (
+                        <li
+                            key={step.title}
+                            ref={(el) => { stepRefs.current[i] = el; }}
+                            data-index={i}
+                            className={`walkthrough-step ${i === active ? 'is-active' : ''}`}
+                        >
+                            <div className="browser walkthrough-inline">
+                                <img src={step.img} alt={`${caseTitle}: ${step.title}`} loading="lazy" />
+                            </div>
+                            <h5>{step.title}</h5>
+                            <p>{step.caption}</p>
+                        </li>
+                    ))}
+                </ol>
+            </div>
+        </div>
+    );
+};
+
 const CaseStudies = () => {
     return (
         <section id="case-studies" className="section">
@@ -148,6 +212,7 @@ const CaseStudies = () => {
                 <div className="cases">
                     {caseStudies.map((cs) => (
                         <article key={cs.title} className="case">
+                            <div className="case-main">
                             <div className="browser case-shot">
                                 <div className="browser-bar"><span /><span /><span /></div>
                                 {cs.img ? (
@@ -183,22 +248,10 @@ const CaseStudies = () => {
                                     </a>
                                 )}
                             </div>
+                            </div>
 
                             {cs.walkthrough && (
-                                <div className="walkthrough">
-                                    <h4 className="walkthrough-title">{cs.walkthroughTitle}</h4>
-                                    <ol className="walkthrough-steps">
-                                        {cs.walkthrough.map((step) => (
-                                            <li key={step.title} className="walkthrough-step">
-                                                <div className="browser">
-                                                    <img src={step.img} alt={`${cs.title}: ${step.title}`} loading="lazy" />
-                                                </div>
-                                                <h5>{step.title}</h5>
-                                                <p>{step.caption}</p>
-                                            </li>
-                                        ))}
-                                    </ol>
-                                </div>
+                                <Walkthrough title={cs.walkthroughTitle} steps={cs.walkthrough} caseTitle={cs.title} />
                             )}
                         </article>
                     ))}
