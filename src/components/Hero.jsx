@@ -13,7 +13,7 @@ const Hero = () => {
                 >
                     <h1 className="hero-title">Hi all, I'm Rajni <span className="wave">👋</span></h1>
                     <p className="hero-subtitle">
-                        A passionate Full Stack Software Developer 🚀 having an experience of building Web applications with Node.js / React.js / Next.js / Python and some other cool libraries and frameworks.
+                        Full Stack, AI &amp; Cloud Developer. I build fast web apps, mobile apps and AI-powered tools that help businesses grow, using React, Next.js, Node.js, Python, AWS and GCP.
                     </p>
                     
                     {/* <div className="social-links hidden">
@@ -23,7 +23,7 @@ const Hero = () => {
                     </div> */}
 
                     <div className="hero-btns">
-                        <a href="#contact" className="btn btn-primary">Contact Me</a>
+                        <a href="#contact" className="btn btn-primary">Hire Me</a>
                         <a href="#portfolio" className="btn btn-secondary">View My Work</a>
                     </div>
                 </motion.div>
@@ -34,7 +34,7 @@ const Hero = () => {
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 1 }}
                 >
-                    <img src="/assets/hero.png" alt="Hero Illustration" />
+                    <img src="/assets/hero.webp" alt="Hero Illustration" />
                 </motion.div>
             </div>
             

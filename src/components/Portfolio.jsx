@@ -19,56 +19,56 @@ const Portfolio = () => {
         {
             title: 'Holiday Wholesale App',
             desc: 'React Native B2B Dropshipping and Wholesale e-commerce mobile application.',
-            img: '/assets/holiday_app.png',
+            img: '/assets/holiday_app.webp',
             link: 'https://play.google.com/store/apps/details?id=com.holiday.ecommerce'
         },
         {
             title: 'Global Poker Heads Up',
             desc: 'Real-time multiplayer React Native poker application and custom game API backend.',
-            img: '/assets/poker.png',
+            img: '/assets/poker.webp',
             link: 'https://play.google.com/store/apps/details?id=com.global.poker.headsup.online'
         },
         {
             title: 'Holiday Wholesale',
             desc: 'E-commerce platform for holiday and seasonal wholesale.',
-            img: '/assets/holiday.png',
+            img: '/assets/holiday.webp',
             link: 'https://holidaywholesale.in/'
         },
         {
             title: 'LiftMyTraffic',
             desc: 'A premium traffic growth and marketing analytics platform.',
-            img: '/assets/traffic.png',
+            img: '/assets/traffic.webp',
             link: 'https://liftmytraffic.com/'
         },
         {
             title: 'InvoiceMint Pro',
             desc: 'Sleek invoicing and billing management system.',
-            img: '/assets/invoice.png',
+            img: '/assets/invoice.webp',
             link: 'https://invoicemintpro.com/'
         },
         {
             title: 'New India Cooling',
             desc: 'Industrial cooling and HVAC service management portal.',
-            img: '/assets/cooling.png',
+            img: '/assets/cooling.webp',
             link: 'https://newindiacoolingsystem.com/'
         },
 
         {
             title: 'Contributor Company',
             desc: 'Corporate B2B platform for team collaboration and growth.',
-            img: '/assets/contributor.png',
+            img: '/assets/contributor.webp',
             link: 'https://contributor.company/'
         },
         {
             title: 'The Scented Bohemian',
             desc: 'Luxury fragrance and lifestyle e-commerce boutique.',
-            img: '/assets/scented.png',
+            img: '/assets/scented.webp',
             link: 'https://thescentedbohemian.ca/'
         },
         {
             title: 'Travel By Kelly',
             desc: 'Bespoke travel agency and booking experience.',
-            img: '/assets/travel.png',
+            img: '/assets/travel.webp',
             link: 'https://www.travelbykelly.ca/'
         }
     ];

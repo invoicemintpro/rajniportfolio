@@ -22,12 +22,16 @@ const Skills = () => {
         { name: 'Javascript', color: '#F7DF1E' },
         { name: 'React Native', color: '#61DAFB' },
         { name: 'React', color: '#61DAFB' },
-        { name: 'Next.js', color: '#000000' },
+        { name: 'Next.js', color: '#ffffff' },
         { name: 'Python', color: '#3776AB' },
         { name: 'MongoDB', color: '#47A248' },
         { name: 'PostgreSQL', color: '#4169E1' },
         { name: 'MySQL', color: '#4479A1' },
-        { name: 'Socket.io', color: '#010101' }
+        { name: 'Socket.io', color: '#ffffff' },
+        { name: 'AWS', color: '#FF9900' },
+        { name: 'GCP', color: '#4285F4' },
+        { name: 'Docker', color: '#2496ED' },
+        { name: 'LLM / AI', color: '#10A37F' }
     ];
 
     return (
@@ -42,7 +46,7 @@ const Skills = () => {
                         viewport={{ once: true }}
                         transition={{ duration: 0.8 }}
                     >
-                        <img src="/assets/skills.png" alt="Skills Illustration" />
+                        <img src="/assets/skills.webp" alt="Skills Illustration" />
                     </motion.div>
                     
                     <motion.div 
@@ -69,6 +73,8 @@ const Skills = () => {
                             <li>⚡ Develop highly interactive Front end / User Interfaces for your web and mobile applications</li>
                             <li>⚡ Progressive Web Applications ( PWA ) in normal and SPA Stacks</li>
                             <li>⚡ Integration of third party services such as Firebase/ AWS / Digital Ocean</li>
+                            <li>⚡ AI chatbots, LLM integrations and Python automations that save your team hours</li>
+                            <li>⚡ Cloud deployment and CI/CD on AWS and GCP with Docker</li>
                         </ul>
                     </motion.div>
                 </div>

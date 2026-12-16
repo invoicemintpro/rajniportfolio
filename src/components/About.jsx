@@ -18,7 +18,7 @@ const About = () => {
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
                 >
-                    About Us
+                    About Me
                 </motion.h2>
                 <div className="about-grid">
                     <motion.div 
@@ -28,8 +28,8 @@ const About = () => {
                         viewport={{ once: true }}
                         transition={{ duration: 0.8 }}
                     >
-                        <p>Driven by a passion for technical excellence and aesthetic precision, we specialize in delivering bespoke digital solutions. Our approach combines creative storytelling with cutting-edge technology to create products that not only work flawlessly but also leave a lasting impression.</p>
-                        <p style={{ marginTop: '1rem' }}>Whether it's a complex enterprise dashboard or a minimalist brand showcase, we bring the same level of dedication and craftsmanship to every pixel.</p>
+                        <p>I'm a full stack developer who builds products end to end: from the database and APIs to the web and mobile apps your customers use, and the cloud infrastructure that keeps them running.</p>
+                        <p style={{ marginTop: '1rem' }}>I've shipped e-commerce stores, B2B platforms, real-time multiplayer games and invoicing tools, and today I also build AI and LLM features such as chatbots and automations. You work directly with me, with clear communication from the first call to launch and beyond.</p>
                     </motion.div>
                     <div className="stats-grid">
                         {stats.map((stat, index) => (
