@@ -1,10 +1,45 @@
-import { PhoneCall } from 'lucide-react';
+import { PhoneCall, Hospital, Database } from 'lucide-react';
 
 // Each case study is built from what the live product publicly shows.
 // TODO: add a real `result` for each (e.g. users, orders, time to launch).
 // A case study only shows its result line when `result` is filled in.
 // TODO: confirm each `stack` line matches what you actually used.
 const caseStudies = [
+    {
+        title: 'Hospital Management System',
+        summary: 'A healthcare data platform for managing hospital data and predicting outcomes.',
+        icon: Hospital,
+        link: '',
+        linkLabel: '',
+        brief: 'A hospital needed one platform for both its structured records and its unstructured healthcare data, fast enough for daily use and ready for predictive analytics.',
+        built: [
+            'Microservices backend in Node.js, with a React.js front end',
+            'PostgreSQL for structured data and MongoDB for unstructured healthcare data',
+            'Kafka streaming to move data between services',
+            'Redis caching to keep frequently used data fast',
+            'Python and LLM predictive analytics on top of the stored data',
+            'Deployed on AWS'
+        ],
+        stack: 'Node.js, React.js, MongoDB, PostgreSQL, Redis, Kafka, Python, AWS',
+        result: ''
+    },
+    {
+        title: 'E-commerce Sales Data Pipeline',
+        summary: 'An end-to-end ETL pipeline and sales analysis for e-commerce order data.',
+        icon: Database,
+        link: '',
+        linkLabel: '',
+        brief: 'Raw e-commerce order data had missing values, duplicates and inconsistent formats, so it could not be trusted for reporting or decisions.',
+        built: [
+            'End-to-end Python ETL pipeline loading order data into PostgreSQL',
+            'Cleaning steps that handle missing values, duplicates and inconsistent formats',
+            'Analysis of sales trends and customer purchasing patterns with Pandas and NumPy',
+            'Checks that surface data-quality anomalies',
+            'Optimised SQL queries for reporting'
+        ],
+        stack: 'Python, Pandas, NumPy, SQL, PostgreSQL',
+        result: ''
+    },
     {
         title: 'Live Call Monitoring',
         summary: 'Real-time call analytics for restaurant customer calls.',
