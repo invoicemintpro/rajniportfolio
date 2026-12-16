@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Database, Brain, Bot, Code2, Wallet, Hospital } from 'lucide-react';
+import { Database, Brain, Bot, Code2, Wallet, Hospital, Cloud, CloudCog, Container, GitBranch } from 'lucide-react';
 
 const Portfolio = () => {
     const projects = [
@@ -109,40 +109,83 @@ const Portfolio = () => {
         }
     ];
 
+    // TODO: replace descriptions/tags/links with your real project details
+    const cloudProjects = [
+        {
+            title: 'AWS Cloud Deployment',
+            category: 'AWS',
+            desc: 'Deployed and scaled a production web application on AWS with load balancing, auto scaling and managed databases.',
+            tags: ['EC2', 'S3', 'RDS', 'Lambda', 'CloudFront'],
+            icon: Cloud,
+            link: ''
+        },
+        {
+            title: 'GCP Data & App Platform',
+            category: 'Google Cloud',
+            desc: 'Built and hosted services on Google Cloud using serverless containers and managed data storage.',
+            tags: ['Cloud Run', 'BigQuery', 'Cloud Storage', 'Pub/Sub'],
+            icon: CloudCog,
+            link: ''
+        },
+        {
+            title: 'CI/CD Pipeline',
+            category: 'DevOps',
+            desc: 'Automated build, test and deployment pipeline so every push ships safely to production.',
+            tags: ['GitHub Actions', 'Jenkins', 'Docker', 'Terraform'],
+            icon: GitBranch,
+            link: ''
+        },
+        {
+            title: 'Containerized Microservices',
+            category: 'DevOps',
+            desc: 'Containerized services orchestrated with Kubernetes, with monitoring and zero-downtime rollouts.',
+            tags: ['Docker', 'Kubernetes', 'Helm', 'Prometheus'],
+            icon: Container,
+            link: ''
+        }
+    ];
+
+    const renderTechCards = (list) => list.map((project, index) => {
+        const Icon = project.icon;
+        const Tag = project.link ? motion.a : motion.div;
+        const linkProps = project.link
+            ? { href: project.link, target: '_blank', rel: 'noopener noreferrer' }
+            : {};
+        return (
+            <Tag
+                key={project.title}
+                {...linkProps}
+                className="ai-card glass"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: index * 0.1 }}
+                whileHover={{ y: -10, borderColor: 'var(--accent-color)' }}
+            >
+                <div className="ai-card-icon"><Icon size={32} /></div>
+                <span className="ai-card-category">{project.category}</span>
+                <h3>{project.title}</h3>
+                <p>{project.desc}</p>
+                <div className="ai-card-tags">
+                    {project.tags.map((tag) => (
+                        <span key={tag} className="ai-tag">{tag}</span>
+                    ))}
+                </div>
+            </Tag>
+        );
+    });
+
     return (
         <section id="portfolio">
             <div className="container">
                 <h2 className="section-title">AI/ML Projects</h2>
                 <div className="portfolio-grid ai-grid">
-                    {aiProjects.map((project, index) => {
-                        const Icon = project.icon;
-                        const Tag = project.link ? motion.a : motion.div;
-                        const linkProps = project.link
-                            ? { href: project.link, target: '_blank', rel: 'noopener noreferrer' }
-                            : {};
-                        return (
-                            <Tag
-                                key={project.title}
-                                {...linkProps}
-                                className="ai-card glass"
-                                initial={{ opacity: 0, y: 30 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.8, delay: index * 0.1 }}
-                                whileHover={{ y: -10, borderColor: 'var(--accent-color)' }}
-                            >
-                                <div className="ai-card-icon"><Icon size={32} /></div>
-                                <span className="ai-card-category">{project.category}</span>
-                                <h3>{project.title}</h3>
-                                <p>{project.desc}</p>
-                                <div className="ai-card-tags">
-                                    {project.tags.map((tag) => (
-                                        <span key={tag} className="ai-tag">{tag}</span>
-                                    ))}
-                                </div>
-                            </Tag>
-                        );
-                    })}
+                    {renderTechCards(aiProjects)}
+                </div>
+
+                <h2 className="section-title" style={{ marginTop: '5rem' }}>Cloud &amp; DevOps Projects</h2>
+                <div className="portfolio-grid ai-grid">
+                    {renderTechCards(cloudProjects)}
                 </div>
 
                 <h2 className="section-title" style={{ marginTop: '5rem' }}>Portfolio</h2>
